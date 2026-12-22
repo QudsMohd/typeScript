@@ -10,6 +10,8 @@
 // 3,1,2
 // 2,1,3
 
+type SortOrder = "newest" | "oldest" // only one or for type
+
 interface Item {
   id: number;
   created: number;
@@ -34,4 +36,4 @@ function ids(list: Item[]): string {
 
 console.log(ids(sortItems(items, "newest")));
 console.log(ids(sortItems(items, "oldest")));
-console.log(ids(sortItems(items, "newset")));
+console.log(ids(sortItems(items, "newest")));
