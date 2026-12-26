@@ -26,8 +26,89 @@
 // empty
 
 // Step 1: write Status and Book here.
+type Status = "available" | "borrowed";
+
+interface Book {
+  id: number;
+  title: string;
+  author: string;
+  year: number;
+  status: Status;
+  borrowedBy?: string;
+}
 
 // Steps 2 to 9: write the functions here.
+function addBook(
+  books: Book[],
+  title: string,
+  author: string,
+  year: number
+): Book[] {
+  const newBook: Book = {
+    id: books.length + 1,
+    title,
+    author,
+    year,
+    status: "available"
+  };
+
+  return [...books, newBook];
+}
+
+function findByAuthor(books: Book[], author: string): Book[] {
+  return books.filter((book) => book.author === author);
+}
+
+function findById(books: Book[], id: number): Book | undefined {
+  return books.find((book) => book.id === id);
+}
+
+function borrowBook(books: Book[], id: number, person: string): Book[] {
+  const book = findById(books, id);
+
+  if (!book || book.status === "borrowed") {
+    return books;
+  }
+
+  return books.map((book) =>
+    book.id === id
+      ? { ...book, status: "borrowed", borrowedBy: person }
+      : book
+  );
+}
+
+function returnBook(books: Book[], id: number): Book[] {
+  return books.map((book) =>
+    book.id === id
+      ? { ...book, status: "available", borrowedBy: undefined }
+      : book
+  );
+}
+
+function countByStatus(books: Book[]): Record<Status, number> {
+  return {
+    available: books.filter((book) => book.status === "available").length,
+    borrowed: books.filter((book) => book.status === "borrowed").length
+  };
+}
+
+function describe(book: Book): string {
+  if (book.status === "borrowed") {
+    return `${book.title} by ${book.author} (${book.year}) - borrowed by ${book.borrowedBy}`;
+  }
+
+  return `${book.title} by ${book.author} (${book.year}) - available`;
+}
+
+function oldest(books: Book[]): Book | undefined {
+  if (books.length === 0) {
+    return undefined;
+  }
+
+  return books.reduce((oldestBook, book) =>
+    book.year < oldestBook.year ? book : oldestBook
+  );
+}
 
 let books: Book[] = [];
 books = addBook(books, "Dune", "Frank Herbert", 1965);
